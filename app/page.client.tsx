@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -104,6 +104,7 @@ export default function HomeClient() {
                 Let&apos;s Talk <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
+
             <Link href="/projects">
               <Button
                 size="lg"
@@ -111,6 +112,18 @@ export default function HomeClient() {
                 className="h-12 px-8 text-base"
               >
                 View My Work
+              </Button>
+            </Link>
+            <Link
+              href="https://drive.google.com/file/d/1rhLy73UWmQWtXagGTqZpHjFQBs_AHoMX/view"
+              target="_blank"
+            >
+              <Button
+                size="lg"
+                variant="secondary"
+                className="h-12 px-8 text-base"
+              >
+                Resume <Download className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </div>
