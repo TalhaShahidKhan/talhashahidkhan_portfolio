@@ -11,6 +11,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { submitContact } from "@/lib/api";
+import {
+  RiFacebookLine,
+  RiGithubLine,
+  RiInstagramLine,
+  RiLinkedinLine,
+  RiTwitterXLine,
+} from "@remixicon/react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -21,6 +28,34 @@ type ContactFormData = {
   whatsapp?: string;
   message: string;
 };
+
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    href: "https://facebook.com/talhashahidkhan49",
+    icon: RiFacebookLine,
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/TalhaShahidKhan",
+    icon: RiGithubLine,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/talha-shahid-khan",
+    icon: RiLinkedinLine,
+  },
+  {
+    name: "Instagram",
+    href: "https://instagram.com/talhashahidkhan49",
+    icon: RiInstagramLine,
+  },
+  {
+    name: "X",
+    href: "https://x.com/TSKhan_5429",
+    icon: RiTwitterXLine,
+  },
+] as const;
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
@@ -71,8 +106,11 @@ export default function ContactPage() {
             </p>
 
             <div className="flex flex-col gap-8">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-background border border-border/50 shadow-sm text-primary">
+              <a
+                href="mailto:talhashahidkhan49@gmail.com"
+                className="flex items-center gap-4 group"
+              >
+                <div className="w-12 h-12 flex items-center justify-center bg-background border border-border/50 shadow-sm text-primary group-hover:border-primary/50 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -92,12 +130,19 @@ export default function ContactPage() {
                   <p className="text-sm text-muted-foreground font-medium mb-1">
                     Email
                   </p>
-                  <p className="font-semibold">talha@talhashahidkhan.com</p>
+                  <p className="font-semibold group-hover:text-primary transition-colors">
+                    talhashahidkhan49@gmail.com
+                  </p>
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-background border border-border/50 shadow-sm text-primary">
+              <a
+                href="https://wa.me/8801717051054"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 group"
+              >
+                <div className="w-12 h-12 flex items-center justify-center bg-background border border-border/50 shadow-sm text-primary group-hover:border-primary/50 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -116,9 +161,32 @@ export default function ContactPage() {
                   <p className="text-sm text-muted-foreground font-medium mb-1">
                     Phone/Whatsapp
                   </p>
-                  <p className="font-semibold">+8801717051054</p>
+                  <p className="font-semibold group-hover:text-primary transition-colors">
+                    +8801717051054
+                  </p>
                 </div>
-              </div>
+              </a>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-12 pt-8 border-t border-primary/10">
+            <p className="text-sm text-muted-foreground font-medium mb-4">
+              Socials
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="w-11 h-11 flex items-center justify-center bg-background border border-border/50 shadow-sm text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
         </div>

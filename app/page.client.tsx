@@ -115,8 +115,9 @@ export default function HomeClient() {
               </Button>
             </Link>
             <Link
-              href="https://drive.google.com/file/d/1rhLy73UWmQWtXagGTqZpHjFQBs_AHoMX/view"
+              href="https://drive.google.com/file/d/112U4ZJjUl1srJZTmiA8pVMgt8WPKKHi_/view?usp=sharing"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <Button
                 size="lg"
